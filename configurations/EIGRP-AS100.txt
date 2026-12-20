@@ -1,0 +1,96 @@
+# EIGRP Configuration — Autonomous System 100
+
+## Project
+CCNP EIGRP and eBGP Multi-AS Network Configuration
+
+## Autonomous System
+- AS Number: 100
+- Routers: R0, R1, R2
+- Routing Protocol: EIGRP
+
+---
+
+## 1. R0 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 100
+ no auto-summary
+end
+```
+
+### EIGRP Neighbors Verified
+
+- 192.168.10.254 via GigabitEthernet0/0
+- 10.0.1.2 via Serial0/3/1
+- 10.0.1.6 via Serial0/3/0
+
+---
+
+## 2. R1 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 100
+ no auto-summary
+end
+```
+
+### EIGRP Neighbors Verified
+
+- 192.168.10.253 via GigabitEthernet0/0
+- 10.0.1.1 via Serial0/3/1
+- 10.0.1.10 via Serial0/3/0
+
+---
+
+## 3. R2 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 100
+ no auto-summary
+end
+```
+
+### EIGRP Neighbors Verified
+
+- 10.0.1.5 via Serial0/3/1
+- 10.0.1.9 via Serial0/2/0
+
+---
+
+## 4. AS 100 Serial Addressing
+
+| Connection | Router | Interface | IP Address |
+|---|---|---|---|
+| R0–R1 | R0 | S0/3/1 | 10.0.1.1/30 |
+| R0–R1 | R1 | S0/3/1 | 10.0.1.2/30 |
+| R0–R2 | R0 | S0/3/0 | 10.0.1.5/30 |
+| R0–R2 | R2 | S0/3/1 | 10.0.1.6/30 |
+| R1–R2 | R1 | S0/3/0 | 10.0.1.9/30 |
+| R1–R2 | R2 | S0/2/0 | 10.0.1.10/30 |
+
+Subnet mask: 255.255.255.252
+
+---
+
+## 5. Verification Commands
+
+```cisco
+show ip eigrp neighbors
+show ip route eigrp
+show ip protocols
+show ip interface brief
+```
+
+## 6. Verification Results
+
+EIGRP neighbor relationships were successfully established between the three routers in AS 100.
+
+Connectivity between the internal networks was tested successfully.
+
+**Note:** This file documents the EIGRP process and verified neighbor information. The exact `network` statements and complete interface configurations should be added from the actual router running configurations.
