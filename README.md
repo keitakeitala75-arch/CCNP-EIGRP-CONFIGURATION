@@ -21,7 +21,7 @@ The project also demonstrates mutual route redistribution between EIGRP and BGP 
 - Troubleshoot routing and connectivity problems.
 
 ## Network Architecture
-
+![EIGRP and eBGP Multi-AS Network Topology](topology/network-topology.png)
 The lab consists of two autonomous systems:
 
 | Autonomous System | Routing Protocol | Routers |
