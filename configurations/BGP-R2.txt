@@ -1,0 +1,59 @@
+# eBGP Configuration — Router R2
+
+## Project Information
+
+- Router: R2
+- Local Autonomous System: AS 100
+- Remote Autonomous System: AS 200
+- Routing Protocol: eBGP
+- Neighbor Router: R3
+
+## 1. R2–R3 Transit Link
+
+| Device | Interface | IP Address |
+|---|---|---|
+| R2 | Serial0/3/0 | 10.0.1.13/30 |
+| R3 | Serial0/3/0 | 10.0.1.14/30 |
+
+Subnet Mask: 255.255.255.252
+
+## 2. BGP Configuration on R2
+
+```cisco
+enable
+configure terminal
+
+router bgp 100
+ neighbor 10.0.1.14 remote-as 200
+ redistribute eigrp 100
+
+end
+```
+
+## 3. Configuration Explanation
+
+- `router bgp 100`: Starts BGP in AS 100.
+- `neighbor 10.0.1.14 remote-as 200`: Defines R3 as an external BGP neighbor in AS 200.
+- `redistribute eigrp 100`: Advertises eligible EIGRP-learned routes into BGP.
+
+## 4. Verification Commands
+
+```cisco
+show ip bgp summary
+show ip bgp
+show ip route bgp
+show ip bgp neighbors
+```
+
+## 5. Verification Results
+
+The eBGP session between R2 and R3 was successfully established.
+
+The BGP summary showed:
+
+- Neighbor IP: 10.0.1.14
+- Remote AS: 200
+- State: Established
+- Received prefixes: 4
+
+**Note:** This file documents the verified BGP neighbor and EIGRP-to-BGP redistribution commands on R2. It is not a complete router backup.
