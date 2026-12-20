@@ -1,0 +1,68 @@
+# EIGRP Configuration — Autonomous System 200
+
+## Project Information
+
+- Autonomous System: AS 200
+- Routers: R3, R4, R5
+- Routing Protocol: EIGRP
+- EIGRP Process Number: 200
+
+---
+
+## 1. R3 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 200
+ no auto-summary
+end
+```
+
+Verified internal EIGRP networks include:
+- 192.168.40.0/24
+- 10.0.1.16/30
+- 10.0.1.20/30
+- 10.0.1.24/30
+
+Verified EIGRP neighbors:
+- 10.0.1.18
+- 10.0.1.22
+
+## 2. R4 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 200
+ no auto-summary
+end
+```
+
+## 3. R5 — EIGRP Configuration
+
+```cisco
+enable
+configure terminal
+router eigrp 200
+ no auto-summary
+end
+```
+
+## 4. Verification Commands
+
+```cisco
+show ip eigrp neighbors
+show ip route eigrp
+show ip protocols
+show ip interface brief
+```
+
+## 5. Verification Results
+
+- EIGRP was configured for AS 200.
+- Internal routing information was exchanged within the autonomous system.
+- The internal AS 200 networks were successfully reachable.
+- Communication between the two autonomous systems was subsequently verified.
+
+**Documentation note:** The snippets above show the EIGRP process settings. Add the exact `network` statements and interface configurations from the actual router configurations before treating this file as a complete device configuration.
