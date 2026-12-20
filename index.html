@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1b">
+<meta name="description" content="Cisco CCNP EIGRP and eBGP Multi-AS Network Engineering Lab.">
+<title>CCNP Network Lab | EIGRP & eBGP</title>
+
+<style>
+:root {
+  --bg: #080e1b;
+  --surface: #101a2c;
+  --surface2: #142139;
+  --border: #243550;
+  --text: #edf3ff;
+  --muted: #9aabc4;
+  --blue: #55a6ff;
+  --cyan: #42d5d0;
+  --green: #54d6a0;
+  --radius: 15px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container { width: min(1160px, 90%); margin: auto; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,14,27,.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.logo-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2679db, #35c6c2);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 20px;
+}
+
+.logo small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.github-link {
+  border: 1px solid var(--border);
+  padding: 9px 15px;
+  border-radius: 8px;
+  color: var(--text) !important;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 105px 0 95px;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(37,112,201,.18), transparent 40%),
+    linear-gradient(145deg, #101d33, #080e1b 72%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -160px;
+  bottom: -230px;
+  border: 1px solid rgba(85,166,255,.17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 45px rgba(85,166,255,.025),
+              0 0 0 90px rgba(85,166,255,.02);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--cyan);
+}
+
+.hero h1 {
+  max-width: 850px;
+  font-size: clamp(39px, 6vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #65adff, #48d5cf);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  max-width: 700px;
+  color: #adbed5;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 33px;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #2778dc;
+  border: 1px solid #2778dc;
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  transition: .2s;
+}
+
+.button:hover { transform: translateY(-2px); background: #3989ed; }
+
+.button.outline {
+  background: transparent;
+  border-color: #3b506c;
+}
+
+.button.outline:hover { border-color: var(--blue); }
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 47px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hero-meta span::before {
+  content: "●";
+  color: var(--green);
+  margin-right: 8px;
+  font-size: 10px;
+}
+
+.section { padding: 85px 0; }
+
+.section-alt {
+  background: #0c1525;
+  border-top: 1px solid rgba(36,53,80,.6);
+  border-bottom: 1px solid rgba(36,53,80,.6);
+}
+
+.section-heading { margin-bottom: 34px; }
+
+.section-label {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 4vw, 37px);
+  letter-spacing: -.7px;
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 730px;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #3c70a9;
+}
+
+.card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(85,166,255,.12);
+  color: var(--blue);
+  font-size: 19px;
+  margin-bottom: 19px;
+}
+
+.card h3 { font-size: 17px; margin-bottom: 8px; }
+
+.card p { color: var(--muted); font-size: 13px; }
+
+.architecture {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.as-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 27px;
+  border-radius: var(--radius);
+}
+
+.as-number {
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 1.7px;
+  font-weight: 800;
+}
+
+.as-card h3 { font-size: 25px; margin: 6px 0; }
+
+.router-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.router {
+  padding: 7px 13px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12px;
+  color: #c8d8ee;
+}
+
+.border-connection {
+  margin-top: 18px;
+  padding: 15px;
+  text-align: center;
+  border: 1px dashed #347a9a;
+  background: rgba(66,213,208,.055);
+  border-radius: 10px;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.topology-frame {
+  background: #f6f8fc;
+  border-radius: 13px;
+  padding: 17px;
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+.topology-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 13px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: .2s;
+}
+
+.resource:hover {
+  border-color: var(--blue);
+  background: var(--surface2);
+}
+
+.resource strong { display: block; font-size: 14px; }
+
+.resource small { color: var(--muted); font-size: 12px; }
+
+.resource-arrow { color: var(--blue); font-size: 20px; }
+
+.test-list {
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+
+.test {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.test-icon {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.test strong { font-size: 14px; display: block; }
+
+.test p { color: var(--muted); font-size: 12px; }
+
+.report-box {
+  background: linear-gradient(120deg, #142d4d, #102033);
+  border: 1px solid #2d537b;
+  border-radius: 15px;
+  padding: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.report-box h3 { font-size: 23px; margin-bottom: 7px; }
+
+.report-box p { color: #b0c1d7; font-size: 13px; }
+
+footer {
+  padding: 38px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer a { color: var(--blue); }
+
+@media(max-width: 850px) {
+  .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+  .nav-links { flex-wrap: wrap; gap: 15px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 600px) {
+  .hero { padding: 75px 0; }
+  .hero h1 { letter-spacing: -1px; }
+  .architecture, .resource-grid, .grid { grid-template-columns: 1fr; }
+  .report-box { flex-direction: column; align-items: flex-start; }
+  .section { padding: 60px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">
+      <span class="logo-icon">N</span>
+      <span>NETWORK LAB<small>CCNP ENGINEERING</small></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#topology">Topology</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#verification">Verification</a></li>
+      <li>
+        <a class="github-link"
+           href="https://github.com/keitakeitala75-arch/CCNP-EIGRP-CONFIGURATION"
+           target="_blank" rel="noopener">GitHub ↗</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">Cisco Networking · Routing & Switching</div>
+
+    <h1>
+      Enterprise Routing<br>
+      <span class="gradient-text">Across Multiple AS Networks.</span>
+    </h1>
+
+    <p class="hero-description">
+      A hands-on Cisco Packet Tracer implementation of EIGRP and
+      External BGP, demonstrating inter-autonomous-system routing,
+      route redistribution, and end-to-end network connectivity.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button" href="#topology">Explore Architecture →</a>
+      <a class="button outline"
+         href="https://github.com/keitakeitala75-arch/CCNP-EIGRP-CONFIGURATION"
+         target="_blank" rel="noopener">View Source Repository ↗</a>
+    </div>
+
+    <div class="hero-meta">
+      <span>Cisco Packet Tracer</span>
+      <span>EIGRP AS 100 & AS 200</span>
+      <span>eBGP Interconnection</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">01 / Project Overview</div>
+      <h2>Routing Infrastructure Lab</h2>
+      <p>
+        The project explores dynamic routing in a simulated enterprise
+        environment. Two autonomous systems operate independently and
+        exchange routing information through border routers.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Interior Routing</h3>
+        <p>
+          EIGRP provides dynamic routing and neighbor relationships
+          within each autonomous system.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">⇄</div>
+        <h3>External Routing</h3>
+        <p>
+          eBGP establishes routing communication between AS 100
+          and AS 200.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">⌁</div>
+        <h3>Route Redistribution</h3>
+        <p>
+          Routing information is redistributed between EIGRP and
+          BGP to support inter-AS reachability.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="architecture">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">02 / Network Architecture</div>
+      <h2>Two Autonomous Systems. One Connected Network.</h2>
+      <p>
+        Each domain maintains its own EIGRP routing process.
+        The two domains are interconnected through an eBGP peering session.
+      </p>
+    </div>
+
+    <div class="architecture">
+      <article class="as-card">
+        <div class="as-number">AUTONOMOUS SYSTEM 100</div>
+        <h3>AS 100</h3>
+        <p style="color:var(--muted);font-size:13px;">
+          Interior Gateway Protocol: EIGRP
+        </p>
+        <div class="router-list">
+          <span class="router">Router R0</span>
+          <span class="router">Router R1</span>
+          <span class="router">Router R2</span>
+        </div>
+        <div class="border-connection">Border Router: R2</div>
+      </article>
+
+      <article class="as-card">
+        <div class="as-number">AUTONOMOUS SYSTEM 200</div>
+        <h3>AS 200</h3>
+        <p style="color:var(--muted);font-size:13px;">
+          Interior Gateway Protocol: EIGRP
+        </p>
+        <div class="router-list">
+          <span class="router">Router R3</span>
+          <span class="router">Router R4</span>
+          <span class="router">Router R5</span>
+        </div>
+        <div class="border-connection">Border Router: R3</div>
+      </article>
+    </div>
+
+    <div class="border-connection">
+      R2 (AS 100) ← eBGP → R3 (AS 200)
+      <br>
+      <span style="font-weight:400;color:#b5c9dd;">
+        Transit network: 10.0.1.12/30
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="topology">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">03 / Network Design</div>
+      <h2>Physical & Logical Topology</h2>
+      <p>
+        The network diagram illustrates the router relationships,
+        autonomous-system boundaries and interconnection.
+      </p>
+    </div>
+
+    <div class="topology-frame">
+      <img src="topology/network-topology.png"
+           alt="Cisco EIGRP and eBGP Multi-AS network topology">
+    </div>
+    <p class="caption">
+      Figure 1 — Cisco Packet Tracer topology for the EIGRP and eBGP
+      Multi-AS configuration lab.
+    </p>
+  </div>
+</section>
+
+<section class="section section-alt" id="technologies">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">04 / Technologies</div>
+      <h2>Core Networking Technologies</h2>
+      <p>Key technologies and concepts implemented in this lab.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">01</div>
+        <h3>EIGRP</h3>
+        <p>Dynamic interior routing protocol used within each AS.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">02</div>
+        <h3>eBGP</h3>
+        <p>External Border Gateway Protocol for exchanging routes between AS domains.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">03</div>
+        <h3>Redistribution</h3>
+        <p>Exchange of routes between the EIGRP and BGP routing processes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="resources">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">05 / Technical Resources</div>
+      <h2>Configuration & Documentation</h2>
+      <p>
+        Access the project's configuration notes, router command references,
+        technical report and test documentation.
+      </p>
+    </div>
+
+    <div class="resource-grid">
+      <a class="resource" href="configurations/EIGRP-AS100.txt">
+        <span><strong>EIGRP — AS 100</strong><small>Internal routing configuration notes</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+
+      <a class="resource" href="configurations/EIGRP-AS200.txt">
+        <span><strong>EIGRP — AS 200</strong><small>Internal routing configuration notes</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+
+      <a class="resource" href="configurations/BGP-R2.txt">
+        <span><strong>BGP — Router R2</strong><small>AS 100 border router</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+
+      <a class="resource" href="configurations/BGP-R3.txt">
+        <span><strong>BGP — Router R3</strong><small>AS 200 border router</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+
+      <a class="resource" href="configurations/ROUTE-REDISTRIBUTION.txt">
+        <span><strong>Route Redistribution</strong><small>EIGRP and BGP exchange</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+
+      <a class="resource" href="verification/Test-Results.md">
+        <span><strong>Verification Results</strong><small>Recorded lab testing</small></span>
+        <span class="resource-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="verification">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-label">06 / Validation</div>
+      <h2>Network Verification</h2>
+      <p>
+        The following checks were performed during the lab to validate
+        routing operation and inter-AS connectivity.
+      </p>
+    </div>
+
+    <div class="test-list">
+      <div class="test">
+        <span class="test-icon">✓</span>
+        <div>
+          <strong>EIGRP Neighbor Relationships</strong>
+          <p>Internal EIGRP adjacencies were established and verified.</p>
+        </div>
+      </div>
+
+      <div class="test">
+        <span class="test-icon">✓</span>
+        <div>
+          <strong>eBGP Neighbor Relationship</strong>
+          <p>The BGP peering session between R2 and R3 was established.</p>
+        </div>
+      </div>
+
+      <div class="test">
+        <span class="test-icon">✓</span>
+        <div>
+          <strong>Inter-AS Route Exchange</strong>
+          <p>Route redistribution was configured between EIGRP and BGP.</p>
+        </div>
+      </div>
+
+      <div class="test">
+        <span class="test-icon">✓</span>
+        <div>
+          <strong>End-to-End Connectivity</strong>
+          <p>Successful ping communication between PCs in different AS domains was confirmed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="report-box">
+      <div>
+        <div class="section-label">PROJECT DOCUMENTATION</div>
+        <h3>Explore the Technical Report</h3>
+        <p>
+          Review the project design, implementation details,
+          routing concepts and practical use cases.
+        </p>
+      </div>
+      <a class="button" href="documentation/Project-Report.md">
+        Open Project Report →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <strong style="color:var(--text);">CCNP NETWORK ENGINEERING LAB</strong>
+      <p>EIGRP & eBGP Multi-AS Configuration Project</p>
+    </div>
+    <div>
+      <a href="https://github.com/keitakeitala75-arch/CCNP-EIGRP-CONFIGURATION"
+         target="_blank" rel="noopener">GitHub Repository ↗</a>
+      <p>Educational networking portfolio project.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
