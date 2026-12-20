@@ -10,7 +10,7 @@ The objective is to configure two independent routing domains, exchange routing 
 ### 2. Network Design
 
 The network contains two autonomous systems.
-![EIGRP and eBGP Multi-AS Network Topology](network-topology.png)
+![EIGRP and eBGP Multi-AS Network Topology](/network-topology.png)
 
 *Figure 1: Complete network topology showing AS 100, AS 200, and the eBGP connection between R2 and R3.*
 | Autonomous System | Internal Routing Protocol | Routers |
