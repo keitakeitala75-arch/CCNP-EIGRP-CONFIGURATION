@@ -1,0 +1,127 @@
+# Mutual Route Redistribution — EIGRP and BGP
+
+## 1. Project Overview
+
+Route redistribution allows different routing protocols to exchange routing information.
+
+In this project, two autonomous systems use EIGRP internally and eBGP to communicate externally.
+
+- AS 100 uses EIGRP 100.
+- AS 200 uses EIGRP 200.
+- R2 and R3 establish the eBGP connection.
+
+Mutual redistribution is required to provide end-to-end connectivity between the networks.
+
+## 2. EIGRP-to-BGP Redistribution
+
+This configuration allows EIGRP routes to be advertised into BGP.
+
+### On R2 — AS 100
+
+```cisco
+enable
+configure terminal
+
+router bgp 100
+ redistribute eigrp 100
+
+end
+```
+
+### On R3 — AS 200
+
+```cisco
+enable
+configure terminal
+
+router bgp 200
+ redistribute eigrp 200
+
+end
+```
+
+## 3. BGP-to-EIGRP Redistribution
+
+This configuration allows BGP routes to enter the internal EIGRP routing domain.
+
+EIGRP requires a metric when redistributing routes from BGP.
+
+### On R2 — AS 100
+
+```cisco
+enable
+configure terminal
+
+router eigrp 100
+ redistribute bgp 100 metric 10000 100 255 1 1500
+
+end
+```
+
+### On R3 — AS 200
+
+```cisco
+enable
+configure terminal
+
+router eigrp 200
+ redistribute bgp 200 metric 10000 100 255 1 1500
+
+end
+```
+
+## 4. Metric Explanation
+
+The EIGRP seed metric contains five values:
+
+| Value | Meaning |
+|---|---|
+| 10000 | Bandwidth in Kbps |
+| 100 | Delay in tens of microseconds |
+| 255 | Reliability |
+| 1 | Load |
+| 1500 | Maximum transmission unit (MTU) |
+
+These values provide the metric EIGRP needs to install redistributed routes.
+
+## 5. Verification Commands
+
+```cisco
+show ip bgp summary
+show ip bgp
+show ip route
+show ip route eigrp
+show ip eigrp neighbors
+show ip protocols
+```
+
+Use ping to test connectivity between PCs in different autonomous systems.
+
+## 6. Troubleshooting Lesson
+
+Initially, PCs in different autonomous systems could not communicate.
+
+The issue was that routes learned through BGP were not available in the internal EIGRP routing domains.
+
+After configuring BGP-to-EIGRP redistribution with an EIGRP seed metric on both border routers, end-to-end communication succeeded.
+
+## 7. Final Result
+
+- EIGRP routes were redistributed into BGP.
+- BGP routes were redistributed into EIGRP.
+- Both autonomous systems exchanged routing information.
+- PCs located in different autonomous systems successfully communicated using ping.
+
+## 8. Production Considerations
+
+In production networks, mutual redistribution must be designed carefully.
+
+Recommended protections include:
+
+- Route maps and prefix lists.
+- Route tagging to prevent routing feedback loops.
+- Filtering unwanted prefixes.
+- Carefully selecting redistribution points.
+- Monitoring routing tables and protocol behavior.
+
+**Important:** These commands document the redistribution configuration used in this lab. Apply suitable route filtering and loop-prevention policies before using mutual redistribution in a production network.
